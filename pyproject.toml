@@ -1,7 +1,7 @@
 [project]
 name = "migrationguard-ai"
 version = "0.1.0"
-description = "Production-grade agentic AI system for self-healing support during e-commerce migration"
+description = "Hackathon prototype for investigating e-commerce migration issues"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

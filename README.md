@@ -4,29 +4,11 @@ A hackathon prototype for checking e-commerce data after a migration. It investi
 
 [Run the example](QUICKSTART.md) · [Explore the agent](src/migrationguard_ai/agent/orchestrator.py)
 
-## 🎯 What Makes This Agentic?
+## Try the prototype
 
-This system demonstrates **proper agent behavior** that goes far beyond a single LLM call:
+The [demo](demo_agent_system.py) walks through two cases. In one, repeated authentication errors lead to a proposed support ticket. In the other, safe mode requires a reviewer to approve actions. Use a local test environment and fictional records.
 
-✅ **State Management** - Persistent state across the observe-reason-decide-act loop  
-✅ **Multi-Step Reasoning** - Pattern detection → Root cause → Risk assessment → Action planning  
-✅ **Tool Orchestration** - 8+ specialized tools working together autonomously  
-✅ **Feedback Loops** - Learning from outcomes and adapting behavior  
-✅ **Safety Controls** - Multiple layers including safe mode, circuit breakers, and human oversight  
-
-## 🚀 Quick Start
-
-Get the complete system running in **under 10 minutes**:
-
-```cmd
-cd migrationguard-ai
-setup.cmd                              # Start infrastructure
-uv run python demo_agent_system.py    # Run demo
-```
-
-**See it in action**: The demo showcases authentication error detection → pattern analysis → root cause reasoning → automated ticket creation with full state tracking and feedback loops.
-
-📖 **Detailed Guide**: [QUICKSTART.md](QUICKSTART.md)
+[Setup and checks](QUICKSTART.md) · [Decision engine](src/migrationguard_ai/services/decision_engine.py) · [Unit tests](tests/unit/)
 
 ## 🏗️ System Architecture
 
@@ -73,8 +55,8 @@ uv run python demo_agent_system.py    # Run demo
 
 ### 🧠 Advanced Reasoning
 - Pattern detection across signals using Elasticsearch
-- Root cause analysis with **Google Gemini 2.5 Flash** (+ rule-based fallback)
-- Evidence gathering and confidence scoring (75-92% confidence)
+- Root cause analysis with **Google Gemini** (+ rule-based fallback)
+- Evidence gathering and confidence scoring
 
 ### ⚖️ Risk-Aware Decision Making
 - Automated risk assessment (low/medium/high)
@@ -109,7 +91,7 @@ uv run pytest tests/unit/ -v
 
 ### Core
 - **Backend**: Python 3.11+, FastAPI, Pydantic
-- **AI**: Google Gemini 2.5 Flash (FREE tier, 15 req/min) with rule-based fallback
+- **AI**: Google Gemini with rule-based fallback
 - **Agent Framework**: Custom orchestration with state management and feedback loops
 
 ### Infrastructure
@@ -125,8 +107,6 @@ uv run pytest tests/unit/ -v
 
 ### Deployment
 - **Containers**: Docker + Docker Compose
-- **Orchestration**: Kubernetes-ready
-- **CI/CD**: GitHub Actions ready
 
 ## 📊 Demo Scenarios
 
@@ -155,7 +135,7 @@ uv run pytest tests/unit/ -v
 
 ## 📚 Documentation
 
-- **[QUICKSTART.md](QUICKSTART.md)** - Get started in 10 minutes
+- **[QUICKSTART.md](QUICKSTART.md)** - Set up the local example
 - **API Docs**: http://localhost:8000/docs (when running)
 
 ## 🎯 Prerequisites
@@ -257,7 +237,7 @@ migrationguard-ai/
 │   ├── integrations/       # External integrations (support systems)
 │   └── workers/            # Background workers (pattern detection)
 ├── tests/
-│   ├── unit/               # 150+ unit tests
+│   ├── unit/               # Unit tests
 │   ├── integration/        # Integration tests
 │   └── e2e/                # End-to-end tests
 ├── alembic/                # Database migrations
@@ -317,7 +297,7 @@ uv run alembic downgrade -1
 All configuration via environment variables in `.env` file:
 
 ```env
-# Google Gemini API (FREE tier - get key at https://aistudio.google.com/apikey)
+# Google Gemini API (get key at https://aistudio.google.com/apikey)
 GOOGLE_API_KEY=your-api-key-here
 
 # Database
@@ -373,11 +353,8 @@ Pre-configured dashboards:
 ## 🛑 Stopping Services
 
 ```cmd
-REM Stop all services
-docker-compose down
-
-REM Stop and remove all data
-docker-compose down -v
+REM Stop local services and preserve the data
+docker compose stop
 ```
 
 ## 🐛 Troubleshooting
@@ -399,11 +376,10 @@ docker-compose restart
 
 ### Database connection errors
 ```cmd
-REM Reset database:
-docker-compose down -v
-docker-compose up -d postgres
-timeout /t 10
-uv run alembic upgrade head
+REM Check service status and the current migration before making changes
+docker compose ps
+docker compose logs --tail 30 postgres
+uv run alembic current
 ```
 
 ### Tests failing
@@ -415,32 +391,12 @@ REM Run with verbose output:
 uv run pytest tests/unit/ -v -s
 ```
 
-## 🤝 Contributing
+## Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Make your changes
-4. Add tests for new functionality
-5. Run code quality checks (`black`, `ruff`, `mypy`)
-6. Commit your changes (`git commit -m 'Add amazing feature'`)
-7. Push to the branch (`git push origin feature/amazing-feature`)
-8. Open a Pull Request
+Describe a migration scenario using fictional inputs, the decision you expected and the action the prototype proposed. Include the relevant test and its result. Remove customer data, API keys and logs with personal details before sharing.
 
-## 📄 License
+[Report an issue](https://github.com/tejasbhor/migrationguard-ai/issues) · [Review the sample workflow](demo_agent_system.py)
 
-The project lists the MIT License. A standalone license file is missing from this repository.
+## License
 
-## 🙏 Acknowledgments
-
-- Built with [FastAPI](https://fastapi.tiangolo.com/)
-- AI powered by [Google Gemini](https://ai.google.dev/) (FREE tier)
-- Infrastructure by [Docker](https://www.docker.com/)
-- Testing with [pytest](https://pytest.org/) and [Hypothesis](https://hypothesis.readthedocs.io/)
-
-## 📞 Support
-
-- **Documentation**: See the documentation files in the repository
-- **Issues**: [GitHub Issues](https://github.com/tejasbhor/migrationguard-ai/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/tejasbhor/migrationguard-ai/discussions)
-
----
+Earlier documentation referred to MIT. This repository does not include a standalone license file. Confirm permission with the maintainers before redistribution.
