@@ -1,11 +1,8 @@
 # MigrationGuard AI
 
-🤖 **Production-grade agentic AI system** for autonomous issue detection and resolution during e-commerce platform migrations.
+A hackathon prototype for checking e-commerce data after a migration. It investigates discrepancies and proposes actions for review.
 
-[![Tests](https://img.shields.io/badge/tests-200%2B%20passing-brightgreen)]()
-[![Coverage](https://img.shields.io/badge/coverage-85%25-green)]()
-[![Python](https://img.shields.io/badge/python-3.11%2B-blue)]()
-[![License](https://img.shields.io/badge/license-MIT-blue)]()
+[Run the example](QUICKSTART.md) · [Explore the agent](src/migrationguard_ai/agent/orchestrator.py)
 
 ## 🎯 What Makes This Agentic?
 
@@ -100,14 +97,9 @@ uv run python demo_agent_system.py    # Run demo
 - **Graceful Degradation**: Fallback mechanisms (Claude → rules, Elasticsearch → PostgreSQL, Kafka → Redis)
 - **Human Oversight**: Approval workflows and manual controls
 
-## 🧪 Test Coverage
+## Tests
 
-**200+ Tests** with **85%+ Coverage**
-
-- ✅ 150+ Unit Tests (core components, services, integrations)
-- ✅ 50+ Property-Based Tests (RBAC, redaction, API, decisions, patterns)
-- ✅ Integration Tests (error handling, end-to-end flows)
-- ✅ All tests passing with comprehensive coverage
+Run the unit tests from the repository root.
 
 ```cmd
 uv run pytest tests/unit/ -v
@@ -164,10 +156,6 @@ uv run pytest tests/unit/ -v
 ## 📚 Documentation
 
 - **[QUICKSTART.md](QUICKSTART.md)** - Get started in 10 minutes
-- **[INFRASTRUCTURE_SETUP.md](INFRASTRUCTURE_SETUP.md)** - Detailed infrastructure guide
-- **[README_DEMO.md](README_DEMO.md)** - Demo explanation and agent behavior
-- **[HACKATHON_SUBMISSION.md](HACKATHON_SUBMISSION.md)** - Complete submission details
-- **[DEVELOPMENT.md](DEVELOPMENT.md)** - Development guide
 - **API Docs**: http://localhost:8000/docs (when running)
 
 ## 🎯 Prerequisites
@@ -440,7 +428,7 @@ uv run pytest tests/unit/ -v -s
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+The project lists the MIT License. A standalone license file is missing from this repository.
 
 ## 🙏 Acknowledgments
 
@@ -456,5 +444,3 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - **Discussions**: [GitHub Discussions](https://github.com/tejasbhor/migrationguard-ai/discussions)
 
 ---
-
-**Built for the Hackathon** | **Production-Ready** | **Fully Tested** | **Open Source**
